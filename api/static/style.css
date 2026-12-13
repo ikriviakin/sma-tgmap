@@ -1,0 +1,158 @@
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --border: #e3e6eb;
+  --text: #1d2330;
+  --muted: #6b7385;
+  --accent: #3b6fd8;
+  --copy: #e0484f;
+  --forward: #3b6fd8;
+  --link: #9aa3b2;
+  --ok: #2f9e6b;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- верхняя панель --- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { font-size: 26px; color: var(--accent); }
+h1 { font-size: 17px; margin: 0; }
+.sub { margin: 0; color: var(--muted); font-size: 12px; }
+.stats { display: flex; gap: 20px; flex: 1; justify-content: center; }
+.stat b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 12px; }
+.stat.copy b { color: var(--copy); }
+.search input {
+  width: 260px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+/* --- основная раскладка --- */
+.layout { flex: 1; display: flex; min-height: 0; }
+.map { flex: 1; position: relative; min-width: 0; }
+#graph { position: absolute; inset: 0; }
+.panel {
+  width: 440px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 18px 20px;
+}
+
+/* --- легенда --- */
+.legend {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+  max-width: 240px;
+}
+.legend-title { font-weight: 600; margin-bottom: 6px; }
+.legend label { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 2px 0; }
+.legend .swatch { width: 18px; height: 3px; border-radius: 2px; }
+.legend .count { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.legend-hint { margin-top: 8px; color: var(--muted); font-size: 12px; }
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--text);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  max-width: 260px;
+  z-index: 5;
+}
+
+/* --- панель канала --- */
+.empty h2 { margin-top: 0; }
+.empty p { color: var(--muted); }
+.empty h3, .panel h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 20px 0 8px; }
+#top-list { padding-left: 20px; }
+#top-list li { cursor: pointer; padding: 2px 0; }
+#top-list li:hover { color: var(--accent); }
+
+.ch-head { display: flex; gap: 12px; align-items: flex-start; }
+.ch-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; margin-top: 6px; }
+.ch-title { font-size: 19px; font-weight: 650; margin: 0; }
+.ch-user a { color: var(--accent); text-decoration: none; }
+.ch-about { color: var(--muted); font-size: 13px; margin: 10px 0 0; white-space: pre-line; max-height: 5.8em; overflow: hidden; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: var(--bg); border: 1px solid var(--border); }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.cell { background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+.cell b { display: block; font-size: 17px; font-variant-numeric: tabular-nums; }
+.cell span { font-size: 11px; color: var(--muted); }
+.cell.copy b { color: var(--copy); }
+
+.orig { margin-top: 14px; }
+.orig-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--bg); }
+.orig-bar div { height: 100%; }
+.orig-legend { display: flex; gap: 12px; font-size: 11px; color: var(--muted); margin-top: 4px; flex-wrap: wrap; }
+.orig-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
+
+table.nb { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.nb td { padding: 5px 4px; border-bottom: 1px solid var(--border); }
+table.nb tr.clickable { cursor: pointer; }
+table.nb tr.clickable:hover td { background: var(--bg); }
+table.nb .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.nb .kinds { display: flex; gap: 2px; height: 6px; width: 90px; border-radius: 3px; overflow: hidden; background: var(--bg); }
+table.nb .muted { color: var(--muted); }
+
+.tabs { display: flex; gap: 4px; margin: 20px 0 10px; border-bottom: 1px solid var(--border); }
+.tab { border: 0; background: none; padding: 8px 10px; font: inherit; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; }
+.tab.active { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+
+.copy-card { border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
+.copy-meta { display: flex; gap: 8px; align-items: center; font-size: 12px; padding: 6px 10px; background: var(--bg); flex-wrap: wrap; }
+.copy-meta .sim { font-weight: 600; }
+.copy-meta .cred { margin-left: auto; padding: 1px 8px; border-radius: 99px; font-size: 11px; }
+.cred.yes { background: #e3f5ec; color: var(--ok); }
+.cred.no { background: #fde8e8; color: var(--copy); }
+.copy-post { padding: 8px 10px; font-size: 13px; }
+.copy-post + .copy-post { border-top: 1px dashed var(--border); }
+.copy-post .who { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+.copy-post .who a { color: var(--accent); text-decoration: none; }
+.copy-post .txt { white-space: pre-line; max-height: 7.3em; overflow: hidden; }
+.none { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 900px) {
+  body { overflow-x: hidden; }
+  .topbar { flex-wrap: wrap; gap: 8px 16px; padding: 8px 16px; }
+  .sub { display: none; }
+  .search { flex: 1 1 200px; }
+  .search input { width: 100%; }
+  .stats { display: none; }
+  .layout { flex-direction: column; }
+  .map { height: 55vh; flex: none; }
+  .panel { width: auto; border-left: 0; border-top: 1px solid var(--border); padding: 16px; }
+  .legend { left: 8px; bottom: 8px; padding: 6px 8px; font-size: 12px; }
+  .legend-title, .legend-hint, .legend .count { display: none; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}

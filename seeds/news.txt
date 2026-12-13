@@ -1,0 +1,35 @@
+# Стартовые новостные каналы. Формат: username, @username или ссылка t.me/...
+# Специально смешаны агентства, деловые СМИ, независимые и "паблик"-форматы —
+# так в графе будут видны разные сообщества.
+
+# Агентства
+rian_ru
+tass_agency
+interfaxonline
+
+# Деловые / газеты
+rbc_news
+kommersant
+vedomosti
+izvestia
+
+# Независимые
+meduzalive
+bbcrussian
+tvrain
+novaya_pishet
+mediazzzona
+
+# Телеграм-первые новостные
+breakingmash
+shot_shot
+bazabazon
+readovkanews
+ostorozhno_novosti
+lentachold
+varlamov_news
+
+# Государственное ТВ / провластные
+rt_russian
+solovievlive
+rybar

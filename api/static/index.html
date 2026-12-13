@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карта Telegram-каналов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◉</span>
+      <div>
+        <h1>Карта Telegram-каналов</h1>
+        <p class="sub">кто у кого берёт новости</p>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="search">
+      <input id="search" list="channel-list" placeholder="Найти канал…" autocomplete="off">
+      <datalist id="channel-list"></datalist>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map">
+      <div id="graph"></div>
+      <div class="legend" id="legend">
+        <div class="legend-title">Связи</div>
+        <div id="kind-filters"></div>
+        <div class="legend-hint">Стрелка: источник → кто берёт.<br>Размер узла — PageRank, цвет — сообщество.</div>
+      </div>
+      <div class="tooltip" id="tooltip" hidden></div>
+    </section>
+
+    <aside class="panel" id="panel">
+      <div class="empty" id="panel-empty">
+        <h2>Выберите канал</h2>
+        <p>Кликните по узлу на карте или найдите канал в поиске.</p>
+        <h3>Главные источники</h3>
+        <ol id="top-list"></ol>
+      </div>
+      <div id="panel-content" hidden></div>
+    </aside>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/graphology/0.25.4/graphology.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sigma.js/2.4.0/sigma.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
